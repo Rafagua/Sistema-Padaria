@@ -1,12 +1,162 @@
+<?php
+
+require_once "dados.php";
+
+$erros = [];
+
+$pedido = null;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $nome = trim($_POST["nome_cliente"] ?? "");
+
+    $telefone = preg_replace(
+        "/\D/",
+        "",
+        $_POST["telefone_cliente"] ?? ""
+    );
+
+    $email = trim($_POST["email_cliente"] ?? "");
+
+    $produto = $_POST["produto_encomenda"] ?? "";
+
+    $quantidade = filter_var(
+        $_POST["quantidade_produto"] ?? "",
+        FILTER_VALIDATE_INT
+    );
+
+    $data = $_POST["data_desejada"] ?? "";
+
+    $tipoPedido = $_POST["tipo_pedido"] ?? "";
+
+    $confirmacao = isset($_POST["confirmacao_pedido"]);
+
+    $observacoes = trim(
+        $_POST["observacoes_pedido"] ?? ""
+    );
+
+
+
+    if ($nome === "") {
+        $erros[] = "Informe seu nome.";
+    }
+
+
+
+    if (strlen($telefone) !== 10 && strlen($telefone) !== 11) {
+        $erros[] = "Informe um telefone válido.";
+    }
+
+
+    
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erros[] = "Informe um e-mail válido.";
+    }
+
+
+
+    if ($produto === "outro") {
+
+        if ($observacoes === "") {
+            $erros[] = "Especifique o produto nas observações.";
+        }
+
+    } elseif (!isset($produtos[$produto])) {
+
+        $erros[] = "Selecione um produto válido.";
+
+    } elseif (!$produtos[$produto]["estoque"]) {
+
+        $erros[] = "O produto selecionado está esgotado.";
+
+    }
+
+
+
+    if ($quantidade === false || $quantidade < 1) {
+        $erros[] = "Informe uma quantidade válida.";
+    }
+
+
+
+    $dataObjeto = DateTime::createFromFormat("!Y-m-d", $data);
+
+    if (
+        !$dataObjeto ||
+        $dataObjeto->format("Y-m-d") !== $data ||
+        $data < date("Y-m-d")
+    ) {
+        $erros[] = "Escolha uma data válida.";
+    }
+
+
+
+    if (
+        $tipoPedido !== "retirada" &&
+        $tipoPedido !== "entrega"
+    ) {
+        $erros[] = "Escolha retirada ou entrega.";
+    }
+
+
+    if (!$confirmacao) {
+        $erros[] = "Confirme as informações do pedido.";
+    }
+
+
+
+    if (empty($erros)) {
+
+        if (isset($produtos[$produto])) {
+
+            $nomeProduto = $produtos[$produto]["nome"];
+
+            $total = $produtos[$produto]["preco"] * $quantidade;
+
+        } else {
+
+            $nomeProduto = $observacoes;
+
+            $total = null;
+
+        }
+
+        $pedido = [
+
+            "nome" => $nome,
+
+            "telefone" => $telefone,
+
+            "email" => $email,
+
+            "produto" => $nomeProduto,
+
+            "quantidade" => $quantidade,
+
+            "data" => $data,
+
+            "tipo" => $tipoPedido,
+
+            "observacoes" => $observacoes,
+
+            "total" => $total
+
+        ];
+
+    }
+
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Encomendas - Pãonareff</title>
-
+    <title>Encomendas - <?= htmlspecialchars($nomeNegocio) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +166,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
 
-            <a class="navbar-brand fw-bold" href="index.php">Pãonareff</a>
+            <a class="navbar-brand fw-bold" href="index.php"><?= htmlspecialchars($nomeNegocio) ?></a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
@@ -65,7 +215,8 @@
                                 <h2 class="h5">Informações</h2>
 
                                 <p class="mb-2">
-                                    <strong>Telefone:</strong> (22) 99999-9999
+                                    <strong>Telefone:</strong>
+                                    <?= htmlspecialchars($contato) ?>
                                 </p>
 
                                 <p class="mb-2">
@@ -81,10 +232,37 @@
                         </div>
 
                     </div>
+                    
+                    <?php if (!empty($erros)): ?>
+
+                            <div class="alert alert-danger">
+
+                                <strong>Corrija os seguintes problemas:</strong>
+
+                                <ul class="mb-0">
+
+                                    <?php foreach ($erros as $erro): ?>
+
+                                        <li>
+                                            <?= htmlspecialchars($erro) ?>
+                                        </li>
+
+                                    <?php endforeach; ?>
+
+                                </ul>
+
+                            </div>
+
+                        <?php endif; ?>
 
                     <div class="col-12 col-lg-7">
-
-                        <form id="formEncomenda" class="card shadow-sm p-4" novalidate>
+                        <form
+                            id="formEncomenda"
+                            class="card shadow-sm p-4"
+                            method="POST"
+                            action="contato.php"
+                            novalidate
+                        >
 
                             <h2 class="h4 mb-4">Dados da encomenda</h2>
 
@@ -166,34 +344,21 @@
                                             Escolha um produto
                                         </option>
 
-                                        <option value="pao_frances">
-                                            Pão francês
-                                        </option>
+                                        <?php foreach ($produtos as $codigo => $item): ?>
 
-                                        <option value="pao_de_queijo">
-                                            Pão de queijo
-                                        </option>
+                                            <option
+                                                value="<?= htmlspecialchars($codigo) ?>"
+                                                <?= !$item["estoque"] ? "disabled" : "" ?>
+                                            >
+                                                <?= htmlspecialchars($item["nome"]) ?>
+                                                <?= !$item["estoque"] ? "(Esgotado)" : "" ?>
+                                            </option>
 
-                                        <option value="sonho_de_creme">
-                                            Sonho de creme
-                                        </option>
-
-                                        <option value="coxinha">
-                                            Coxinha
-                                        </option>
-
-                                        <option value="bolo_de_chocolate">
-                                            Bolo de chocolate
-                                        </option>
-
-                                        <option value="cafe">
-                                            Café
-                                        </option>
+                                        <?php endforeach; ?>
 
                                         <option value="outro">
                                             Outro
                                         </option>
-
                                     </select>
 
                                     <div class="invalid-feedback">
@@ -352,10 +517,56 @@
 
                             <div
                                 id="mensagemSucesso"
-                                class="alert alert-success mt-3 d-none"
+                                class="alert alert-success mt-3 <?= $pedido ? "" : "d-none" ?>"
                                 role="status"
                             >
-                                Encomenda validada com sucesso!
+
+                                <?php if ($pedido): ?>
+
+                                    <h5>Encomenda recebida com sucesso!</h5>
+
+                                    <p>
+                                        Nome:
+                                        <?= htmlspecialchars($pedido["nome"]) ?>
+                                    </p>
+
+                                    <p>
+                                        Produto:
+                                        <?= htmlspecialchars($pedido["produto"]) ?>
+                                    </p>
+
+                                    <p>
+                                        Quantidade:
+                                        <?= $pedido["quantidade"] ?>
+                                    </p>
+
+                                    <p>
+                                        Data:
+                                        <?= htmlspecialchars($pedido["data"]) ?>
+                                    </p>
+
+                                    <p>
+                                        Tipo:
+                                        <?= htmlspecialchars($pedido["tipo"]) ?>
+                                    </p>
+
+                                    <p>
+                                        Total:
+
+                                        <?php if ($pedido["total"] !== null): ?>
+
+                                            R$ <?= number_format($pedido["total"], 2, ",", ".") ?>
+
+                                        <?php else: ?>
+
+                                            Sob consulta
+
+                                        <?php endif; ?>
+
+                                    </p>
+
+                                <?php endif; ?>
+
                             </div>
 
                         </form>

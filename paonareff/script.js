@@ -165,7 +165,6 @@ formulario.querySelectorAll("input, select, textarea").forEach(function(campo) {
 atualizarDataMinima();
 
 formulario.addEventListener("submit", function(event) {
-    event.preventDefault();
 
     mensagemSucesso.classList.add("d-none");
 
@@ -218,20 +217,17 @@ formulario.addEventListener("submit", function(event) {
         observacoes.setCustomValidity("");
     }
 
-    if (formularioValido) {
-        mensagemSucesso.classList.remove("d-none");
+    if (!formularioValido) {
 
-        mensagemSucesso.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    } else {
-        const primeiroCampoInvalido = formulario.querySelector(
-            ".is-invalid"
-        );
+    event.preventDefault();
 
-        if (primeiroCampoInvalido) {
-            primeiroCampoInvalido.focus();
-        }
+    const primeiroCampoInvalido = formulario.querySelector(
+        ".is-invalid"
+    );
+
+    if (primeiroCampoInvalido) {
+        primeiroCampoInvalido.focus();
     }
+
+}
 });
