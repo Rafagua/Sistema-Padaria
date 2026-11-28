@@ -319,3 +319,19 @@ footer p {
     transform: translateY(-8px);
     box-shadow: 0 10px 20px rgba(59, 36, 24, 0.18);
 }
+
+.badge {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-top: 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.badge.bg-success {
+    background-color: #198754 !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+}

@@ -10,15 +10,15 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Pãonareff</a>
+            <a class="navbar-brand fw-bold" href="index.php">Pãonareff</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contato.html">Encomendas</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.php">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cardapio.php">Cardápio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contato.php">Encomendas</a></li>
                 </ul>
             </div>
         </div>
@@ -31,7 +31,7 @@
                     <p class="text-uppercase fw-bold mb-2">Padaria Pãonareff</p>
                     <h1 class="display-4 fw-bold">Pão fresquinho, do nosso forno para você.</h1>
                     <p class="lead">Pães, doces e salgados preparados para deixar seu dia mais gostoso.</p>
-                    <a href="cardapio.html" class="btn btn-dark btn-lg">Ver cardápio</a>
+                    <a href="cardapio.php" class="btn btn-dark btn-lg">Ver cardápio</a>
                 </div>
                 <div class="col-12 col-lg-6 text-center">
                     <img src="logo.png" class="img-fluid logo-home" alt="Logo da padaria Pãonareff">
@@ -84,7 +84,7 @@
             <div class="container text-center">
                 <h2 class="fw-bold">Tudo para o seu café</h2>
                 <p class="mb-4">Confira nosso cardápio e faça sua encomenda.</p>
-                <a href="contato.html" class="btn btn-light">Fazer uma encomenda</a>
+                <a href="contato.php" class="btn btn-light">Fazer uma encomenda</a>
             </div>
         </section>
     </main>
