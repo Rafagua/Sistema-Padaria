@@ -1,16 +1,22 @@
+<?php
+require_once "dados.php";
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pãonareff - Padaria</title>
+    <title><?= htmlspecialchars($nomeNegocio) ?> - Padaria</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.php">Pãonareff</a>
+            <a class="navbar-brand fw-bold" href="index.php">
+    <?= phpspecialchars($nomeNegocio) ?>
+</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -28,9 +34,11 @@
         <div class="container">
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-6 text-center text-lg-start">
-                    <p class="text-uppercase fw-bold mb-2">Padaria Pãonareff</p>
+                    <p class="text-uppercase fw-bold mb-2">Padaria <?= htmlspecialchars($nomeNegocio) ?></p>
                     <h1 class="display-4 fw-bold">Pão fresquinho, do nosso forno para você.</h1>
-                    <p class="lead">Pães, doces e salgados preparados para deixar seu dia mais gostoso.</p>
+                    <p class="lead">
+    <?= htmlspecialchars($slogan) ?>
+</p>
                     <a href="cardapio.php" class="btn btn-dark btn-lg">Ver cardápio</a>
                 </div>
                 <div class="col-12 col-lg-6 text-center">
@@ -44,7 +52,7 @@
         <section class="py-5">
             <div class="container">
                 <div class="text-center mb-4">
-                    <h2 class="fw-bold">Destaques da Pãonareff</h2>
+                    <h2 class="fw-bold">Destaques da <?= htmlspecialchars($nomeNegocio) ?></h2>
                     <p>Alguns dos favoritos do nosso cardápio.</p>
                 </div>
                 <div class="row g-4">
