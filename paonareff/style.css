@@ -335,3 +335,28 @@ footer p {
 .badge.bg-danger {
     background-color: #dc3545 !important;
 }
+
+.card, .btn, .form-control, .form-select {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.btn:hover {
+    transform: scale(1.03);
+}
+
+.table thead th {
+    background-color: #3b2418;
+    color: #f5c995;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #fff1dd;
+}
+
+.table tbody tr:hover {
+    background-color: #f0d8bb;
+}
