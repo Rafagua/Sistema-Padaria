@@ -16,9 +16,8 @@ require_once "dados.php";
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.php">
-                <?= htmlspecialchars($nomeNegocio) ?>
-            </a>
-
+    <?= htmlspecialchars($nomeNegocio) ?>
+</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
