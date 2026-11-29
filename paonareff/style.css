@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -37,16 +38,11 @@ body {
     color: #ffffff !important;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
+h1, h2, h3, h4, h5 {
     color: #3b2418;
 }
 
-h1,
-h2 {
+h1, h2 {
     font-family: Georgia, "Times New Roman", serif;
 }
 
@@ -72,6 +68,7 @@ main section {
     max-width: 1140px;
 }
 
+
 .card {
     background-color: #ffffff;
     border: 1px solid #eadcc9;
@@ -79,6 +76,12 @@ main section {
     padding: 20px;
     box-shadow: 0 4px 12px rgba(59, 36, 24, 0.08);
     margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(59, 36, 24, 0.18);
 }
 
 .card .card-body {
@@ -91,12 +94,10 @@ main section {
     border-radius: 8px;
 }
 
-.card h2,
-.card h3,
-.card h4,
-.card h5 {
+.card h2, .card h3, .card h4, .card h5 {
     color: #3b2418;
 }
+
 
 .form-label {
     color: #3b2418;
@@ -143,6 +144,7 @@ textarea.form-control {
     cursor: pointer;
 }
 
+
 .preco-final {
     padding: 20px;
     margin: 15px 0;
@@ -170,11 +172,16 @@ textarea.form-control {
     font-size: 24px;
 }
 
+
 .btn {
     padding: 11px 20px;
     border-radius: 8px;
     font-weight: bold;
     transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.03);
 }
 
 .btn-dark {
@@ -193,7 +200,6 @@ textarea.form-control {
     margin-top: 10px;
 }
 
-/* Validação dos campos */
 
 .form-control.is-valid,
 .form-select.is-valid {
@@ -223,11 +229,17 @@ textarea.form-control {
     font-weight: bold;
 }
 
-/* Página inicial */
 
 .hero {
-    background-color: #f5e4ce;
-    padding: 60px 0;
+    background: linear-gradient(
+        135deg,
+        #f8ead7,
+        #efd2ae,
+        #f8ead7
+    );
+
+    padding: 75px 0;
+    overflow: hidden;
 }
 
 .hero h1 {
@@ -257,7 +269,6 @@ textarea.form-control {
     color: #ffffff;
 }
 
-/* Rodapé */
 
 footer {
     background-color: #3b2418 !important;
@@ -271,7 +282,50 @@ footer p {
     margin-bottom: 0;
 }
 
-/* Telas menores */
+
+.table {
+    border-color: #d8b99a !important;
+}
+
+.table thead th,
+.table.table-dark thead th,
+.table-dark th {
+    background-color: #3b2418 !important;
+    color: #f5c995 !important;
+    border-color: #6b4935 !important;
+}
+
+.table tbody td {
+    background-color: #fffaf3 !important;
+    color: #3b2418 !important;
+    border-color: #d8b99a !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) td {
+    background-color: #fff1dd !important;
+}
+
+.table tbody tr:hover td {
+    background-color: #f0d8bb !important;
+}
+
+
+.badge {
+    display: inline-block;
+    padding: 8px 12px;
+    margin-top: 10px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.badge.bg-success {
+    background-color: #198754 !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+}
+
 
 @media (max-width: 768px) {
     h1 {
@@ -311,27 +365,60 @@ footer p {
         padding: 35px 0;
     }
 }
-.row.g-4.mb-5 .card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+.navbar .nav-link.active {
+    background-color: #925a32;
+    color: #ffffff !important;
+    border-radius: 8px;
 }
 
-.row.g-4.mb-5 .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 20px rgba(59, 36, 24, 0.18);
+.navbar .nav-link {
+    transition: all 0.3s ease;
 }
 
-.badge {
-    display: inline-block;
-    padding: 8px 12px;
-    margin-top: 10px;
-    border-radius: 20px;
-    font-size: 13px;
+.navbar .nav-link:hover {
+    background-color: #b87945;
+    transform: translateY(-2px);
 }
 
-.badge.bg-success {
-    background-color: #198754 !important;
+.diferenciais {
+    background-color: #fffaf3;
 }
 
-.badge.bg-danger {
-    background-color: #dc3545 !important;
+.diferencial-card {
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    border: 1px solid #eadcc9;
+    height: 100%;
+    transition: 0.3s ease;
+}
+
+.diferencial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(59, 36, 24, 0.12);
+}
+
+.diferencial-card h3 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.diferencial-card h4 {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.diferencial-card p {
+    margin-bottom: 0;
+}
+
+footer {
+    border-top: 4px solid #b87945;
+    padding: 35px 0 !important;
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 0.4px;
 }

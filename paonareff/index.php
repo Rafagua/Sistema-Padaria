@@ -119,6 +119,43 @@ require_once "dados.php";
                 <a href="contato.php" class="btn btn-light">Fazer uma encomenda</a>
             </div>
         </section>
+        <section class="py-5 diferenciais">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Por que escolher a Pãonareff?</h2>
+            <p>Qualidade e sabor em cada detalhe.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+                <div class="diferencial-card">
+                    <h3>🥖</h3>
+                    <h4>Produtos fresquinhos</h4>
+                    <p>Opções deliciosas para todos os momentos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="diferencial-card">
+                    <h3>❤️</h3>
+                    <h4>Dedicação</h4>
+                    <p>Cuidado e atenção em cada produto.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="diferencial-card">
+                    <h3>☕</h3>
+                    <h4>Sabor especial</h4>
+                    <p>O acompanhamento perfeito para seu café.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
     </main>
 
     <footer class="bg-dark text-white text-center py-3">
