@@ -39,7 +39,7 @@ da padaria Pãonareff.
 
 A Inteligência Artificial foi utilizada como ferramenta
 de apoio para compreender conceitos de PHP, identificar
-possíveis erros e auxiliar no desenvolvimento.
+possíveis erros e auxiliar no desenvolvimento (principalmente fazendo commits).
 
 Os integrantes realizaram as alterações, testes e
 adaptações necessárias no projeto.
